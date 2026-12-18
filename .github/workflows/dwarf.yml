@@ -1,0 +1,41 @@
+name: Dwarf release
+on:
+  push:
+    branches: [main]
+    paths: ['downloads/SHA256SUMS']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          cd downloads
+          sha256sum --check SHA256SUMS
+          unzip -q ShimmizitaFast-source.zip
+          tar -xzf ShimmizitaFast-Dwarf.tar.gz
+          echo "74833fd228b3559acea815b12d40a1e5d8d290c111a92a7151931f3717fb099b  ShimmizitaFast.lv2/shimmizita.so" | sha256sum -c
+          diff -r ../src Shimmizita-Fast/src
+          cmp ShimmizitaFast.lv2/COPYING ../COPYING
+          bash Shimmizita-Fast/tests/sanity.sh
+  release:
+    needs: verify
+    if: contains(github.event.head_commit.message, '[dwarf-fast-2026-12-18]')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd downloads
+          sha256sum --check SHA256SUMS
+          gh release create dwarf-fast-2026-12-18 --target "$GITHUB_SHA" \
+            --title "Shimmizita Fast · Optimized build for MOD Dwarf" \
+            --notes-file ../RELEASE.md ShimmizitaFast-Dwarf.tar.gz ShimmizitaFast-source.zip SHA256SUMS

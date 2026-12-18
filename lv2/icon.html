@@ -1,0 +1,22 @@
+<div class="mod-pedal sf-verb{{{cns}}}">
+  <div class="sf-panel" mod-role="drag-handle">
+    <div class="sf-top">
+      <svg width="37" height="33" viewBox="0 0 37 33" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M2 20 Q9 20 12 9 T21 15 T34 6"/><path opacity=".6" d="M2 25 Q10 26 14 15 T23 20 T34 14"/><path opacity=".3" d="M2 30 Q11 31 16 21 T25 26 T34 22"/>
+      </svg>
+      <span class="sf-title">Shimmizita</span><span class="sf-version">VARIANT</span>
+      <div class="mod-footswitch sf-footswitch" mod-role="bypass" title="Bypass"><span mod-role="bypass-light" class="sf-led on"></span></div>
+    </div>
+    <div class="sf-grid">CONTROL_GRID</div>
+  </div>
+  <div class="mod-pedal-input">
+    {{#effect.ports.audio.input}}
+    <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}"><div class="mod-pedal-input-image"></div></div>
+    {{/effect.ports.audio.input}}
+  </div>
+  <div class="mod-pedal-output">
+    {{#effect.ports.audio.output}}
+    <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}"><div class="mod-pedal-output-image"></div></div>
+    {{/effect.ports.audio.output}}
+  </div>
+</div>
