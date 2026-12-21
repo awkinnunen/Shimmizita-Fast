@@ -1,3 +1,5 @@
+This panel update adds the wave logo. The sound, settings and plug-in ID are unchanged.
+
 An independent optimization of **Guitarix Gxshimmizita** for MOD Dwarf. Many thanks to the [Guitarix developers](https://github.com/brummer10/guitarix) for the original stereo shimmer reverb.
 
 Upload **ShimmizitaFast-Dwarf.tar.gz** intact through MOD SDK. The Fast version has its own LV2 identifier, so you can keep the original effect. Try **Bass ambience**, then turn Pitch shift up to +5.

@@ -23,7 +23,7 @@ jobs:
           bash Shimmizita-Fast/tests/sanity.sh
   release:
     needs: verify
-    if: contains(github.event.head_commit.message, '[dwarf-fast-2026-12-18]')
+    if: contains(github.event.head_commit.message, '[dwarf-fast-2026-12-21]')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -36,6 +36,8 @@ jobs:
         run: |
           cd downloads
           sha256sum --check SHA256SUMS
-          gh release create dwarf-fast-2026-12-18 --target "$GITHUB_SHA" \
-            --title "Shimmizita Fast · Optimized build for MOD Dwarf" \
+          gh release create dwarf-fast-2026-12-21 --target "$GITHUB_SHA" \
+            --title "Shimmizita Fast · Wave logo for MOD Dwarf" \
             --notes-file ../RELEASE.md ShimmizitaFast-Dwarf.tar.gz ShimmizitaFast-source.zip SHA256SUMS
+          gh release download dwarf-fast-2026-12-21 --dir verified
+          (cd verified && sha256sum --check ../SHA256SUMS)
