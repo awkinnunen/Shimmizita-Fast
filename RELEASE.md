@@ -1,4 +1,6 @@
-This panel update adds the wave logo. The sound, settings and plug-in ID are unchanged.
+**MOD panel fix (LV2 2.2)** · Turning a knob now leaves the pedal in place. Drag the logo or title to move it on the pedalboard. The sound, presets, port assignments and plug-in ID are unchanged.
+
+After updating, reload the MOD interface to pick up the new panel.
 
 An independent optimization of **Guitarix Gxshimmizita** for MOD Dwarf. Many thanks to the [Guitarix developers](https://github.com/brummer10/guitarix) for the original stereo shimmer reverb.
 

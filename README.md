@@ -6,6 +6,8 @@
 
 [Download for MOD Dwarf](downloads/ShimmizitaFast-Dwarf.tar.gz) · [Complete source](downloads/ShimmizitaFast-source.zip) · [SHA-256](downloads/SHA256SUMS) · [Original Guitarix](https://github.com/brummer10/guitarix) · [Optimization proposal](https://github.com/brummer10/guitarix/pull/308)
 
+**MOD panel update (LV2 2.2)** · Drag any of the twelve knobs up or down to adjust it. The pedal stays in place. Drag the logo or title to move it on the board.
+
 ## Play
 
 Save your pedalboard. Upload the intact Dwarf archive through MOD SDK. Search for **Shimmizita Fast** and connect both channels. The original effect can stay installed. This independent build has its own identifier, `urn:plugarikehitys:shimmizita-fast`, and the same twelve controls as the original. Existing boards with Fast keep their parameter mapping. The desktop builds are distributed separately on the [plug-in page](https://awkinnunen.github.io/audio-plugins/).

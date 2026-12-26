@@ -63,7 +63,7 @@ mod:brand "awkinnunen" ; mod:label "{name}" ;
 doap:developer [ foaf:name "Guitarix team" ] ;
 doap:maintainer [ foaf:name "awkinnunen" ] ;
 doap:license <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html> ;
-lv2:minorVersion 2 ; lv2:microVersion 0 ;
+lv2:minorVersion 2 ; lv2:microVersion 2 ;
 lv2:optionalFeature lv2:hardRTCapable ;
 rdfs:comment "Stereo shimmer reverb derived from Guitarix Gxshimmizita. Eight feedback lines with independent modulated pitch shifting. Mod source blends envelope (0) and LFO (1). Pitch mix also affects the delay at zero shift. Start with Bass ambience for a short reverb without pitch transposition." ;
 lv2:port '''+',\n    '.join(entries)+' .\n')

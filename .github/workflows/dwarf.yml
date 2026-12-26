@@ -19,11 +19,16 @@ jobs:
           tar -xzf ShimmizitaFast-Dwarf.tar.gz
           echo "74833fd228b3559acea815b12d40a1e5d8d290c111a92a7151931f3717fb099b  ShimmizitaFast.lv2/shimmizita.so" | sha256sum -c
           diff -r ../src Shimmizita-Fast/src
+          diff -r ../lv2 Shimmizita-Fast/lv2
           cmp ShimmizitaFast.lv2/COPYING ../COPYING
+          mkdir Shimmizita-Fast/build
+          cp ShimmizitaFast.lv2/shimmizita.so Shimmizita-Fast/build/fast.so
+          (cd Shimmizita-Fast && python3 -B lv2/metadata.py)
+          diff -r ShimmizitaFast.lv2/modgui Shimmizita-Fast/build/lv2/ShimmizitaFast.lv2/modgui
           bash Shimmizita-Fast/tests/sanity.sh
   release:
     needs: verify
-    if: contains(github.event.head_commit.message, '[dwarf-fast-2026-12-21]')
+    if: contains(github.event.head_commit.message, '[dwarf-fast-2026-12-26]')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -36,8 +41,8 @@ jobs:
         run: |
           cd downloads
           sha256sum --check SHA256SUMS
-          gh release create dwarf-fast-2026-12-21 --target "$GITHUB_SHA" \
-            --title "Shimmizita Fast · Wave logo for MOD Dwarf" \
+          gh release create dwarf-fast-2026-12-26 --target "$GITHUB_SHA" \
+            --title "Shimmizita Fast · MOD knob drag fix (LV2 2.2)" \
             --notes-file ../RELEASE.md ShimmizitaFast-Dwarf.tar.gz ShimmizitaFast-source.zip SHA256SUMS
-          gh release download dwarf-fast-2026-12-21 --dir verified
+          gh release download dwarf-fast-2026-12-26 --dir verified
           (cd verified && sha256sum --check ../SHA256SUMS)
